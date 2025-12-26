@@ -56,20 +56,7 @@ git clone https://github.com/KULLANICI_ADINIZ/algoritma.git
 cd algoritma
 ```
 
-Veya ZIP olarak indirip açabilirsiniz.
-
-2. **Sanal ortam oluşturun (önerilir):**
-```bash
-# Windows
-python -m venv venv
-venv\Scripts\activate
-
-# Linux/Mac
-python3 -m venv venv
-source venv/bin/activate
-```
-
-3. **Gerekli paketleri yükleyin:**
+2. **Gerekli paketleri yükleyin:**
 ```bash
 pip install -r requirements.txt
 ```
@@ -99,57 +86,9 @@ Bu komut grafiksel kullanıcı arayüzünü açacaktır. GUI'de şunları yapabi
 - 📏 **Veri Boyutu Seçimi**: 1,000 / 10,000 / 100,000 veya özel boyut
 - 🔀 **Veri Tipi Seçimi**: Rastgele, kısmen sıralı, ters sıralı
 - ✅ **Algoritma Seçimi**: Test edilecek algoritmaları seçin/seçimini kaldırın
-- 🔄 **İterasyon Sayısı**: Test tekrar sayısını ayarlayın (daha doğru sonuçlar için)
 - ▶️ **Test Çalıştırma**: Testleri başlatın ve sonuçları gerçek zamanlı görüntüleyin
 - 📊 **Sonuç Görüntüleme**: Grafikler ve istatistikler ile sonuçları inceleyin
 
-### Komut Satırı ile Test
-
-Test framework'ü doğrudan Python kodundan da kullanabilirsiniz:
-
-```python
-from algorithms import quick_sort, heap_sort, merge_sort, shell_sort, radix_sort
-from test_framework import TestRunner, DataGenerator
-
-# Algoritmaları tanımla
-algorithms = {
-    'quick_sort': quick_sort,
-    'heap_sort': heap_sort,
-    'merge_sort': merge_sort,
-    'shell_sort': shell_sort,
-    'radix_sort': radix_sort
-}
-
-# Test runner oluştur
-runner = TestRunner(algorithms)
-
-# Testleri çalıştır
-sizes = [1000, 10000, 100000]
-results = runner.run_test_suite(sizes, iterations=5)
-
-# Sonuçları görüntüle
-print(results)
-```
-
-### Tek Bir Algoritma Test Etme
-
-Belirli bir algoritmayı test etmek için:
-
-```python
-from algorithms import quick_sort
-from test_framework import DataGenerator, PerformanceTester
-
-# Veri oluştur
-generator = DataGenerator()
-data = generator.generate_random(10000)
-
-# Performans testi
-tester = PerformanceTester()
-result = tester.test_algorithm(quick_sort, data)
-
-print(f"Zaman: {result['time']:.4f} saniye")
-print(f"Bellek: {result['memory']:.2f} MB")
-```
 
 ## 📁 Proje Yapısı
 
@@ -216,41 +155,6 @@ Test sonuçları `results/` klasörüne JSON formatında otomatik olarak kaydedi
 - 📊 Farklı veri boyutları için performans metrikleri
 - 🔄 Test iterasyon sayısı ve veri tipi bilgileri
 
-### Görselleştirme
-
-Test sonuçlarını görselleştirmek için:
-
-```python
-from analysis import Visualizer
-import json
-import glob
-import os
-
-# En son sonuç dosyasını bul
-result_files = glob.glob('results/test_results_*.json')
-if result_files:
-    latest_file = max(result_files, key=os.path.getctime)
-    
-    # Sonuçları yükle
-    with open(latest_file, 'r') as f:
-        results = json.load(f)
-    
-    # Görselleştirmeleri oluştur
-    visualizer = Visualizer(results)
-    visualizer.create_all_visualizations()
-    
-    print("Görselleştirmeler 'results/' klasörüne kaydedildi!")
-```
-
-Oluşturulan grafikler `results/` klasörüne kaydedilir:
-- ⏱️ Zaman karşılaştırma grafikleri
-- 📊 Veri boyutuna göre performans eğrileri
-- 📈 Algoritma karşılaştırma çubuk grafikleri
-
-### Proje Raporları
-
-`reports/` klasörü, proje ile ilgili manuel olarak eklenen dokümantasyon ve raporlar için kullanılır. Kod tarafından otomatik olarak dosya oluşturulmaz.
-
 ## 📸 Ekran Görüntüleri
 
 Proje GUI'sinin ekran görüntüleri yakında eklenecektir.
@@ -274,9 +178,5 @@ Bu proje eğitim amaçlıdır. Katkıda bulunmak isterseniz:
 
 ## 📝 Lisans
 
-Bu proje eğitim amaçlıdır ve Algoritmalar dersi kapsamında geliştirilmiştir.
-
-## 👥 Katkıda Bulunanlar
-
-- Proje, Algoritmalar dersi kapsamında geliştirilmiştir.
+Bu proje eğitim amaçlıdır ve Algoritma dersi kapsamında geliştirilmiştir.
 
