@@ -38,13 +38,10 @@ env/
 results/*.json
 results/*.png
 reports/*.pdf
-data/*.txt
-data/*.csv
 
 # Keep directory structure
 !results/.gitkeep
 !reports/.gitkeep
-!data/.gitkeep
 
 # Jupyter Notebook
 .ipynb_checkpoints
